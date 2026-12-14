@@ -9,6 +9,7 @@ To report bugs in this or other Cytoscape Desktop sub-projects, please use the b
 #### Status:
 - 4/2023 - Updated for 3.10.0 release
 - 3/2025 - Updated for 3.10.3 release
+- 12/2026 - Updated for 3.11 release
 
 ## Introduction
 Cytoscape is a fairly complex application and its core distribution has multiple repositories for managing its code.  This repository contains top-level pom file and utility script for building Cytoscape core distribution.  Most App developers won't need to clone this repository.  Keep reading below to learn about how to work with Cytoscape's source code.
@@ -22,7 +23,7 @@ This document is a guide for developers who want to build the entire Cytoscape c
 You need the following tools to build latest development version of Cytoscape 3.10:
 
 * Computer with Windows, Mac, or Linux
-* [JDK 17](https://adoptium.net/temurin/releases/?version=17) — see **Which JDK** below
+* [JDK 25](https://adoptium.net/temurin/releases/?version=25) — see **Which JDK** below
 * [Maven 3](https://maven.apache.org/)
 * [Git](https://git-scm.com/)
 * _cy.sh_ - Utility script for building Cytoscape core distribution (available in this repository).
@@ -38,7 +39,7 @@ Clone this repository somewhere without blanks in the path, and everything works
 
 ### Which JDK
 
-**JDK 17 builds everything.** Both ```build``` and ```build-apps``` run on it. You do not need a second JDK installed and you do not need to switch ```JAVA_HOME``` between the two.
+**JDK 25 builds everything.** Both ```build``` and ```build-apps``` run on it. You do not need a second JDK installed and you do not need to switch ```JAVA_HOME``` between the two.
 
 | Command | JDK required | Basis |
 | --- | --- | --- |
@@ -48,7 +49,7 @@ Clone this repository somewhere without blanks in the path, and everything works
 
 Some core apps still fail to build, but **not because of the JDK** — installing an older one will not help. See **Core app build failures** below.
 
-On Mac, ```/usr/libexec/java_home -V``` lists the JDKs you have installed and ```JAVA_HOME=$(/usr/libexec/java_home -v 17)``` selects one.
+On Mac, ```/usr/libexec/java_home -V``` lists the JDKs you have installed and ```JAVA_HOME=$(/usr/libexec/java_home -v 25)``` selects one.
 
 ### Core app build failures
 
