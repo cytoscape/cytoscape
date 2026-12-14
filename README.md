@@ -44,8 +44,8 @@ Clone this repository somewhere without blanks in the path, and everything works
 | Command | JDK required | Basis |
 | --- | --- | --- |
 | ```pull```, ```pull-apps```, ```switch```, ```switch-apps```, ```branch```, ```branch-apps```, ```status```, ```push```, ```reset``` | any (none) | These only run _git_. No Java is involved. |
-| ```build``` (the core) | **17 or newer** | _parent/pom.xml_ compiles with ```<release>17</release>```, which Maven cannot honour on an older JDK. Verified building on JDK 17. |
-| ```build-apps``` (the core apps) | **17** | The apps compile for Java 11, a target JDK 17 supports. Every app that reaches the compile step does so successfully on JDK 17, and none of the remaining failures are caused by the JDK. |
+| ```build``` (the core) | **25 or newer** | _parent/pom.xml_ compiles with ```<release>17</release>```, which Maven cannot honour on an older JDK. Verified building on JDK 17. |
+| ```build-apps``` (the core apps) | **25** | The apps compile for Java 17, a target JDK 25 supports. Every app that reaches the compile step does so successfully on JDK 25, and none of the remaining failures are caused by the JDK. |
 
 Some core apps still fail to build, but **not because of the JDK** — installing an older one will not help. See **Core app build failures** below.
 
