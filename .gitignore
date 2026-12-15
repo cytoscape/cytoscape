@@ -25,3 +25,4 @@ apps/
 .idea/
 .settings/
 project.iml
+.java-version
