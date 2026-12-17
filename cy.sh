@@ -59,7 +59,7 @@ APPS_BRANCH='master'
 # not always match the app's maven artifactId - file-transfer-app builds the
 # 'file-transfer' artifact, for instance.
 CORE_APPS=(amatreader analyzer biopax core-apps-meta cyREST \
-json idmapper network-merge opencl-layout \
+json idmapper network-merge opencl-layout cyChart \
 psi-mi sbml webservice-psicquic-client webservice-biomart-client \
 cx diffusion cy-ndex-2 copycat-layout cyBrowser file-transfer-app)
 
