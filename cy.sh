@@ -61,6 +61,8 @@ APPS_BRANCH='master'
 CORE_APPS=(amatreader analyzer biopax core-apps-meta cyREST \
 json idmapper network-merge opencl-layout cyChart \
 psi-mi sbml webservice-psicquic-client webservice-biomart-client \
+cytoscape-desktop-mcp enrichment-table-app enhancedGraphics \
+LargestSubnetwork mapSourceAndTarget \
 cx diffusion cy-ndex-2 copycat-layout cyBrowser file-transfer-app)
 
 #######################################
