@@ -55,7 +55,7 @@ On Mac, ```/usr/libexec/java_home -V``` lists the JDKs you have installed and ``
 
 ```./cy.sh build-apps``` attempts every core app, prints a summary of what built and what did not, and exits non-zero if anything failed. As of December 31, 2026, on JDK 25:
 
-* **From a fresh checkout with an empty local maven repository, 21 of the 25 apps build**: _amatreader, analyzer, biopax, copycat-layout, core-apps-meta, cyBrowser, cyChart, cy-ndex-2, diffusion, enhancedGraphics, enrichment-table-app, idmapper, json, LargestSubnetwork, mapSourceAndTarget, network-merge, opencl-layout, psi-mi, sbml, webservice-biomart-client_ and _webservice-psicquic-client_.
+* **From a fresh checkout with an empty local maven repository, 22 of the 25 apps build**: _amatreader, analyzer, biopax, copycat-layout, core-apps-meta, cx, cyBrowser, cyChart, cy-ndex-2, diffusion, enhancedGraphics, enrichment-table-app, idmapper, json, LargestSubnetwork, mapSourceAndTarget, network-merge, opencl-layout, psi-mi, sbml, webservice-biomart-client_ and _webservice-psicquic-client_.
 * **On a developer machine that already has the older artifacts in its local maven repository, and with _cyREST_ on its **develop** branch, 24 of the 25 build.** The one that does not is _cytoscape-desktop-mcp_.
 
 The failures are not specific to _cy.sh_ — a plain ```mvn clean install``` inside an app directory fails in the same way. An app can have more than one of these problems.
@@ -81,10 +81,6 @@ cd apps/<app> && mvn clean install -DskipTests -Dmaven-bundle-plugin.version=5.1
 ```
 
 Use that to validate the fix, then commit the version bump in the app's repository — not as a standing workaround for building the tree.
-
-**4. Apps whose dependencies cannot be downloaded** — _cx_
-
-_cx_ needs _group-impl_ 3.11.0-SNAPSHOT, which is not on Nexus. It builds only where that artifact is already in the local maven repository, for example after ```./cy.sh build```.
 
 While you can use any IDE to maintain Cytoscape 3, a popular IDE for this is Eclipse, which has its own Maven and Git support, too. However, for the initial repository clones and builds, we recommend that you follow the command line-based procedure below, and then switch to whichever IDE you prefer.
 
