@@ -39,15 +39,15 @@ Clone this repository somewhere without blanks in the path, and everything works
 
 ### Which JDK
 
-**Use JDK 25.** Both ```build``` and ```build-apps``` run on it. The one exception is the _enhancedGraphics_ app, which still targets Java 7: JDK 25 no longer supports that target, so build that app with JDK 17.
+**Use JDK 25.** Both ```build``` and ```build-apps``` run on it. You do not need a second JDK installed and you do not need to switch ```JAVA_HOME``` between the two.
 
 | Command | JDK required | Basis |
 | --- | --- | --- |
 | ```pull```, ```pull-apps```, ```switch```, ```switch-apps```, ```branch```, ```branch-apps```, ```status```, ```push```, ```reset``` | any (none) | These only run _git_. No Java is involved. |
 | ```build``` (the core) | **25 or newer** | _parent/pom.xml_ compiles with ```<release>17</release>```, which Maven cannot honour on an older JDK. Verified building on JDK 17. |
-| ```build-apps``` (the core apps) | **25** | Every app that reaches the compile step compiles on JDK 25, except _enhancedGraphics_ (see below). |
+| ```build-apps``` (the core apps) | **25** | Every app that reaches the compile step compiles on JDK 25, and none of the remaining failures are caused by the JDK. |
 
-Some other core apps also fail to build, but **not because of the JDK** — installing an older one will not help. See **Core app build failures** below.
+Some core apps still fail to build, but **not because of the JDK** — installing an older one will not help. See **Core app build failures** below.
 
 On Mac, ```/usr/libexec/java_home -V``` lists the JDKs you have installed and ```JAVA_HOME=$(/usr/libexec/java_home -v 25)``` selects one.
 
@@ -56,7 +56,7 @@ On Mac, ```/usr/libexec/java_home -V``` lists the JDKs you have installed and ``
 ```./cy.sh build-apps``` attempts every core app, prints a summary of what built and what did not, and exits non-zero if anything failed. As of December 31, 2026, on JDK 25:
 
 * **From a fresh checkout with an empty local maven repository, 14 of the 25 apps build**: _amatreader, analyzer, biopax, copycat-layout, cyBrowser, cy-ndex-2, diffusion, enrichment-table-app, idmapper, json, network-merge, sbml, webservice-biomart-client_ and _webservice-psicquic-client_.
-* **On a developer machine that already has the older artifacts in its local maven repository, and with _cyREST_ on its **develop** branch, 22 of the 25 build.** The three that do not are _core-apps-meta_, _cytoscape-desktop-mcp_ and _enhancedGraphics_.
+* **On a developer machine that already has the older artifacts in its local maven repository, and with _cyREST_ on its **develop** branch, 23 of the 25 build.** The two that do not are _core-apps-meta_ and _cytoscape-desktop-mcp_.
 
 The failures are not specific to _cy.sh_ — a plain ```mvn clean install``` inside an app directory fails in the same way. An app can have more than one of these problems.
 
@@ -66,7 +66,7 @@ This app is built with Gradle, and ```build-apps``` only runs Maven, so it repor
 
 **2. Apps with plain-_http_ maven repositories** — _core-apps-meta, cyREST, enhancedGraphics, file-transfer-app, LargestSubnetwork, mapSourceAndTarget, opencl-layout, psi-mi_
 
-Maven has refused ```http://``` repositories since 3.8.1 and reports "Blocked mirror for repositories". For _file-transfer-app_, _LargestSubnetwork_ and _mapSourceAndTarget_ this is the only problem: they build once the repository URLs in their POMs are ```https://```. The others also have one of the problems below.
+Maven has refused ```http://``` repositories since 3.8.1 and reports "Blocked mirror for repositories". For _enhancedGraphics_, _file-transfer-app_, _LargestSubnetwork_ and _mapSourceAndTarget_ this is the only problem: they build once the repository URLs in their POMs are ```https://```. The others also have one of the problems below.
 
 **3. Apps pinned to _maven-bundle-plugin_ 4.1.0** — _core-apps-meta, cyREST_
 
@@ -85,10 +85,6 @@ Use that to validate the fix, then commit the version bump in the app's reposito
 **4. Apps whose dependencies cannot be downloaded** — _cx, cyChart, opencl-layout, psi-mi_
 
 _cx_ needs _group-impl_ 3.11.0-SNAPSHOT, which is not on Nexus. _opencl-layout_ needs core API jars at 3.10.0-SNAPSHOT, which are not there either. _cyChart_ needs _jfree-jfreechart_ 1.0.13 and _psi-mi_ needs _psi25-xml_ 1.8.6, and neither is in the repositories those apps list. They build only where those artifacts are already in the local maven repository.
-
-**5. Apps that target a Java version JDK 25 has dropped** — _enhancedGraphics_
-
-Its POM compiles for Java 7. It builds on JDK 17; raising the target in its POM would fix it for JDK 25.
 
 While you can use any IDE to maintain Cytoscape 3, a popular IDE for this is Eclipse, which has its own Maven and Git support, too. However, for the initial repository clones and builds, we recommend that you follow the command line-based procedure below, and then switch to whichever IDE you prefer.
 
@@ -362,7 +358,7 @@ to build the latest version.  You can also use the following command from top-le
 ./cy.sh build-apps
 ```
 
-This uses the same **JDK 25** as the core build, except for _enhancedGraphics_, which needs JDK 17 — see [Which JDK](#which-jdk).
+This uses the same **JDK 25** as the core build — no switching required.
 
 The command runs ```mvn clean install -DskipTests``` in each core app directory. It does not stop at the first failure: every app is attempted, and a summary of what built and what did not is printed at the end, with a non-zero exit status if anything failed. Expect some apps to fail from a fresh checkout — see [Core app build failures](#core-app-build-failures) for which ones and why.
 
