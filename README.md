@@ -55,7 +55,7 @@ On Mac, ```/usr/libexec/java_home -V``` lists the JDKs you have installed and ``
 
 ```./cy.sh build-apps``` attempts every core app, prints a summary of what built and what did not, and exits non-zero if anything failed. As of December 31, 2026, on JDK 25:
 
-* **From a fresh checkout with an empty local maven repository, 14 of the 25 apps build**: _amatreader, analyzer, biopax, copycat-layout, cyBrowser, cy-ndex-2, diffusion, enrichment-table-app, idmapper, json, network-merge, sbml, webservice-biomart-client_ and _webservice-psicquic-client_.
+* **From a fresh checkout with an empty local maven repository, 17 of the 25 apps build**: _amatreader, analyzer, biopax, copycat-layout, cyBrowser, cy-ndex-2, diffusion, enhancedGraphics, enrichment-table-app, idmapper, json, LargestSubnetwork, mapSourceAndTarget, network-merge, sbml, webservice-biomart-client_ and _webservice-psicquic-client_.
 * **On a developer machine that already has the older artifacts in its local maven repository, and with _cyREST_ on its **develop** branch, 23 of the 25 build.** The two that do not are _core-apps-meta_ and _cytoscape-desktop-mcp_.
 
 The failures are not specific to _cy.sh_ — a plain ```mvn clean install``` inside an app directory fails in the same way. An app can have more than one of these problems.
@@ -64,9 +64,9 @@ The failures are not specific to _cy.sh_ — a plain ```mvn clean install``` ins
 
 This app is built with Gradle, and ```build-apps``` only runs Maven, so it reports that there is no POM. Build it with the ```gradlew``` script in its own directory instead.
 
-**2. Apps with plain-_http_ maven repositories** — _core-apps-meta, cyREST, enhancedGraphics, file-transfer-app, LargestSubnetwork, mapSourceAndTarget, opencl-layout, psi-mi_
+**2. Apps with plain-_http_ maven repositories** — _core-apps-meta, cyREST, file-transfer-app, opencl-layout, psi-mi_
 
-Maven has refused ```http://``` repositories since 3.8.1 and reports "Blocked mirror for repositories". For _enhancedGraphics_, _file-transfer-app_, _LargestSubnetwork_ and _mapSourceAndTarget_ this is the only problem: they build once the repository URLs in their POMs are ```https://```. The others also have one of the problems below.
+Maven has refused ```http://``` repositories since 3.8.1 and reports "Blocked mirror for repositories". For _file-transfer-app_ this is the only problem: it builds once the repository URLs in its POM are ```https://```. The others also have one of the problems below.
 
 **3. Apps pinned to _maven-bundle-plugin_ 4.1.0** — _core-apps-meta, cyREST_
 
